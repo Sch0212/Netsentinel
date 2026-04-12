@@ -1,0 +1,98 @@
+====================================================
+          RAPPORT DE SÉCURITÉ NETSENTINEL
+====================================================
+
+1. RÉSUMÉ EXÉCUTIF
+------------------
+Total des alertes détectées : 25
+CRITICAL : 12
+HIGH     : 12
+MEDIUM   : 1
+LOW      : 0
+
+2. TIMELINE DES INCIDENTS
+-------------------------
+2025-03-16T08:03:28 | 203.0.113.51 | [CRITICAL] Scan & Vulnerability Detector
+2025-03-16T09:15 | 203.0.113.50 | [HIGH] Brute-Force Detector
+2025-03-16T10:00:20 | 109.70.100.30 | [CRITICAL] Scan & Vulnerability Detector
+2025-03-16T10:17:22 | 109.70.100.30 | [CRITICAL] SQL Injection Detector
+2025-03-16T10:20:06 | 109.70.100.30 | [CRITICAL] SQL Injection Detector
+2025-03-16T10:20:20 | 203.0.113.51 | [CRITICAL] SQL Injection Detector
+2025-03-16T10:32:07 | 198.51.100.11 | [HIGH] SQL Injection Detector
+2025-03-16T10:32:24 | 203.0.113.51 | [CRITICAL] SQL Injection Detector
+2025-03-16T10:35:05 | 109.70.100.30 | [CRITICAL] Brute-Force Detector
+2025-03-16T11:00 | 91.240.118.50 | [HIGH] Scan & Vulnerability Detector
+2025-03-16T11:01:14 | 198.51.100.11 | [HIGH] SQL Injection Detector
+2025-03-16T11:17:18 | 45.33.32.156 | [HIGH] SQL Injection Detector
+2025-03-16T11:43:23 | 77.247.181.163 | [HIGH] Scan & Vulnerability Detector
+2025-03-16T14:30:06 | 198.51.100.10 | [HIGH] Brute-Force Detector
+2025-03-16T15:30:01 | 91.240.118.51 | [HIGH] Scan & Vulnerability Detector
+2025-03-16T16:08:06 | 198.51.100.11 | [HIGH] SQL Injection Detector
+2025-03-16T16:09:05 | 203.0.113.51 | [CRITICAL] SQL Injection Detector
+2025-03-16T18:00:07 | 185.220.101.33 | [MEDIUM] Brute-Force Detector
+2025-03-16T18:22:49 | 198.51.100.11 | [HIGH] SQL Injection Detector
+2025-03-16T19:32:13 | 198.51.100.11 | [HIGH] SQL Injection Detector
+2025-03-16T20:00 | GLOBAL | [CRITICAL] DDoS Detector
+2025-03-16T20:00:11 | 103.21.23.152 | [HIGH] DDoS Detector
+2025-03-16T21:18:39 | 203.0.113.51 | [CRITICAL] SQL Injection Detector
+2025-03-16T21:51:14 | 203.0.113.51 | [CRITICAL] SQL Injection Detector
+2025-03-16T22:42:32 | 203.0.113.51 | [CRITICAL] SQL Injection Detector
+
+3. DÉTAIL PAR IP SUSPECTE & RÈGLES DE BLOCAGE
+---------------------------------------------
+► IP : 77.247.181.163
+  - Accès à un fichier sensible : /wp-login.php
+  [ACTION REQUISE] iptables -A INPUT -s 77.247.181.163 -j DROP
+
+► IP : 91.240.118.50
+  - Outil de scan détecté : nikto/2.5.0
+  [ACTION REQUISE] iptables -A INPUT -s 91.240.118.50 -j DROP
+
+► IP : 198.51.100.11
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /search?q=admin'/*
+  - Tentative d'injection SQL détectée dans l'URL : /search?q=admin'/*
+  [ACTION REQUISE] iptables -A INPUT -s 198.51.100.11 -j DROP
+
+► IP : 103.21.23.152
+  - Trafic IP anormal (>10x la moyenne) : 14 req en 10s
+  [ACTION REQUISE] iptables -A INPUT -s 103.21.23.152 -j DROP
+
+► IP : 198.51.100.10
+  - 79 tentatives échouées en moins de 5 minutes.
+  [ACTION REQUISE] iptables -A INPUT -s 198.51.100.10 -j DROP
+
+► IP : 185.220.101.33
+  - 26 tentatives échouées en moins de 5 minutes.
+
+► IP : 91.240.118.51
+  - Outil de scan détecté : gobuster/3.6
+  [ACTION REQUISE] iptables -A INPUT -s 91.240.118.51 -j DROP
+
+► IP : 203.0.113.50
+  - 120 tentatives échouées en moins de 5 minutes.
+  [ACTION REQUISE] iptables -A INPUT -s 203.0.113.50 -j DROP
+
+► IP : 203.0.113.51
+  - Outil de scan détecté : sqlmap/1.7.12#stable (https://sqlmap.org)
+  - Tentative d'injection SQL détectée dans l'URL : /search?q=admin'/*
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /search?q=%27%20OR%201%3D1--
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /search?q=%27%20OR%201%3D1--
+  [ACTION REQUISE] iptables -A INPUT -s 203.0.113.51 -j DROP
+
+► IP : 45.33.32.156
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  [ACTION REQUISE] iptables -A INPUT -s 45.33.32.156 -j DROP
+
+► IP : 109.70.100.30
+  - Accès à un fichier sensible : /administrator
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - Tentative d'injection SQL détectée dans l'URL : /login?user=admin'--&pass=x
+  - 30 tentatives échouées en moins de 5 minutes.
+  [ACTION REQUISE] iptables -A INPUT -s 109.70.100.30 -j DROP
+
