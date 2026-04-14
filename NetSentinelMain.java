@@ -29,7 +29,7 @@ public class NetSentinelMain {
         System.out.println("Démarrage de NetSentinel...");
         LogParser parser = new LogParser();
         
-        // 1. On passe sur le fichier d'attaque (fourni pour la séance 3)
+        // 1. On passe sur le fichier d'attaque 
         String logFilePath = "access_log_attack.txt"; 
         
         // 2. Chargement de la liste blanche
